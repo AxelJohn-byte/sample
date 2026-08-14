@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Activity 3 - Sort Array</title>
+</head>
+<body>
+
+    <h2>Activity 3: Sort the Entered Array</h2>
+
+    <label for="numberInput">Enter a number to add to the array:</label><br>
+    <input type="number" id="numberInput">
+    <button onclick="addNumber()">Add Number</button>
+
+    <p><strong>Current Array:</strong> [<span id="arrayDisplay"></span>]</p>
+
+    <button onclick="sortArray()">Sort Array</button>
+
+    <hr>
+
+    <h3>Original Array</h3>
+    <pre id="originalArray"></pre>
+
+    <h3>Sorted Array</h3>
+    <pre id="sortedArray"></pre>
+
+    <script>
+        let numbers = [];
+
+        // Function to add a number to the array
+        function addNumber() {
+            let input = document.getElementById("numberInput").value;
+
+            if (input === "") {
+                alert("Please enter a number.");
+                return;
+            }
+
+            // Convert string input to number
+            let num = Number(input);
+
+            // Add number to array manually
+            numbers[numbers.length] = num;
+
+            // Clear input field
+            document.getElementById("numberInput").value = "";
+
+            // Display current array
+            let displayString = "";
+            for (let i = 0; i < numbers.length; i++) {
+                if (i === 0) {
+                    displayString = numbers[i];
+                } else {
+                    displayString = displayString + ", " + numbers[i];
+                }
+            }
+            document.getElementById("arrayDisplay").textContent = displayString;
+        }
+
+        // Function to sort using Bubble Sort
+        function sortArray() {
+            if (numbers.length === 0) {
+                alert("Please add numbers to the array first!");
+                return;
+            }
+
+            // Display original array with indices
+            let originalText = "";
+            for (let i = 0; i < numbers.length; i++) {
+                originalText = originalText + "Index " + i + ": Value = " + numbers[i] + "\n";
+            }
+            document.getElementById("originalArray").textContent = originalText;
+
+            // Copy array manually
+            let sortedArr = [];
+            for (let i = 0; i < numbers.length; i++) {
+                sortedArr[i] = numbers[i];
+            }
+
+            // Manual Bubble Sort Loop
+            for (let i = 0; i < sortedArr.length - 1; i++) {
+                for (let j = 0; j < sortedArr.length - 1 - i; j++) {
+                    if (sortedArr[j] > sortedArr[j + 1]) {
+                        // Swap values
+                        let temp = sortedArr[j];
+                        sortedArr[j] = sortedArr[j + 1];
+                        sortedArr[j + 1] = temp;
+                    }
+                }
+            }
+
+            // Display sorted array with indices
+            let sortedText = "";
+            for (let i = 0; i < sortedArr.length; i++) {
+                sortedText = sortedText + "Index " + i + ": Value = " + sortedArr[i] + "\n";
+            }
+            document.getElementById("sortedArray").textContent = sortedText;
+        }
+    </script>
+
+</body>
+</html>
